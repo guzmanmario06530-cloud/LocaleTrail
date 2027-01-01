@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
 import { readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
-import { basename, isAbsolute, relative, resolve, sep, join } from "node:path";
+import { basename, isAbsolute, relative, sep, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { MAX_BYTES, decodeBytes, readCatalog } from "../lib/catalog.mjs";
 import { review, shouldFail, POLICIES } from "../lib/review.mjs";
@@ -53,13 +53,15 @@ function git(args, cwd = process.cwd()) {
 function readRevision(ref) {
   let root, revision;
   try {
-    root = git(["rev-parse", "--show-toplevel"]).toString().trimEnd();
+    // Git and Node can spell the same directory differently, especially
+    // when the Windows temp directory contains an 8.3 name such as RUNNER~1.
+    root = realpathSync.native(git(["rev-parse", "--show-toplevel"]).toString().trimEnd());
     revision = git(["rev-parse", "--verify", "--end-of-options", ref + "^{commit}"]).toString().trim();
   } catch {
     throw new Error("Cannot resolve Git revision " + ref + ". Check the checkout and fetch history.");
   }
   return path => {
-    const rel = relative(root, resolve(path));
+    const rel = relative(root, realpathSync.native(path));
     if (rel === ".." || rel.startsWith(".." + sep) || isAbsolute(rel)) {
       throw new Error("File outside this Git checkout: " + path);
     }
@@ -82,7 +84,7 @@ function open(path) {
 
 function findTargets(src, inputs) {
   const paths = [];
-  const source = realpathSync(src);
+  const source = realpathSync.native(src);
   for (const input of inputs) {
     if (!statSync(input).isDirectory()) {
       paths.push(input);
@@ -92,7 +94,7 @@ function findTargets(src, inputs) {
       .filter(entry => entry.isFile() && !entry.name.startsWith(".") && /\.json$/i.test(entry.name) &&
         !/\.(?:ltpatch|reviewed|merged|findings)\.json$/i.test(entry.name))
       .map(entry => join(input, entry.name))
-      .filter(path => realpathSync(path) !== source)
+      .filter(path => realpathSync.native(path) !== source)
       .sort();
     if (!files.length) throw new Error("No target JSON files in " + input);
     paths.push(...files);

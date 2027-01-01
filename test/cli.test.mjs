@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync, mkdirSync, symlinkSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -108,6 +108,30 @@ test("Git comparison works from a subdirectory, hides old failures, and detects 
   writeFileSync(src, '{"old":"{n}","changed":"new {extra}"}');
   assert.equal(run(args, sub).code, 1);
   assert.equal(run([...args, "--base", "not-a-ref"], sub).code, 2);
+});
+test("Git comparison resolves alternate checkout paths and rejects files outside the checkout", t => {
+  const dir = fixture(t);
+  const repo = join(dir, "full checkout name");
+  const alias = join(dir, "alias");
+  mkdirSync(repo);
+  const git = (...args) => execFileSync("git", args, { cwd: repo, windowsHide: true, stdio: "pipe" });
+  git("init", "--quiet");
+  writeFileSync(join(repo, "en.json"), '{"label":"First"}');
+  writeFileSync(join(repo, "fr.json"), '{"label":"Original"}');
+  git("add", "--", "en.json", "fr.json");
+  git("-c", "user.name=Local test fixture", "-c", "user.email=fixture@example.invalid",
+    "-c", "commit.gpgsign=false", "commit", "-qm", "Base for alternate path test");
+  symlinkSync(repo, alias, process.platform === "win32" ? "junction" : "dir");
+  writeFileSync(join(repo, "en.json"), '{"label":"Second"}');
+  const check = target => run(["check", "en.json", target, "--base", "HEAD", "--new-only"], repo);
+  const result = check(join(alias, "fr.json"));
+  assert.equal(result.code, 0, result.err);
+  assert.match(result.out, /Source changed/);
+  const outside = join(dir, "outside.json");
+  writeFileSync(outside, "{}");
+  const rejected = check(outside);
+  assert.equal(rejected.code, 2);
+  assert.match(rejected.err, /outside this Git checkout/);
 });
 test("refuse overlapping writes even for an input file", t => {
   const dir = fixture(t);
