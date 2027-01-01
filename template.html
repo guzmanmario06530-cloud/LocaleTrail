@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="Compare JSON translations, spot lost variables and send back checked edits. Everything runs in this tab.">
+  <title>LocaleTrail · Translation review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23057561'/%3E%3Cpath d='M9 10h14L9 22h14' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="10" fill="#087965"/>
+          <path d="M10 12h14a1 1 0 0 1 .6 1.8L11 23a1 1 0 0 0 .6 1.8H26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="10" cy="12" r="3.1" fill="#b9f4b4"/><circle cx="26" cy="24.8" r="3.1" fill="#b9f4b4"/>
+        </svg>
+        LocaleTrail
+      </div>
+      <nav class="sections" aria-label="Workspace">
+        <button id="showProject" class="section-tab"><i data-icon="grid"></i>Overview</button>
+        <button id="showEditor" class="section-tab"><i data-icon="edit"></i>Editor</button>
+      </nav>
+      <div class="top-tools">
+        <span class="privacy"><i data-icon="lock"></i><span data-i="local"></span></span>
+        <span class="vr"></span>
+        <button class="button subtle square" id="help" data-tip="help"><i data-icon="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="projectView" hidden>
+      <section class="intro">
+        <div>
+          <div class="title-line"><h1>Release overview</h1><span id="projectDemo" class="tag">Demo</span></div>
+          <div class="file-line"><i data-icon="file"></i><bdi id="projectSource"></bdi><i data-icon="right"></i><span id="fileCount"></span>
+            <span class="release-base" id="projectBase"><span class="dot">·</span><i data-icon="branch"></i>Compared with previous version</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="button" id="exportSummary"><i data-icon="download"></i>Export summary</button>
+          <button class="button primary" id="openProject"><i data-icon="folder"></i>Open files</button>
+        </div>
+      </section>
+      <section class="metrics" id="projectMetrics" aria-label="Release totals"></section>
+      <div class="project-grid">
+        <section class="panel locales">
+          <div class="panel-title">
+            <h2>Locales <span class="count" id="totalLocales"></span></h2>
+            <label id="scope" class="switch-label"><input id="freshOnly" type="checkbox" role="switch">New findings only</label>
+          </div>
+          <div class="list-tools">
+            <label class="search"><i data-icon="search"></i><input id="fileSearch" type="search" aria-label="Find a locale" placeholder="Find a locale" autocomplete="off"></label>
+            <select id="sortFiles" aria-label="Order locales">
+              <option value="errors">Most errors</option>
+              <option value="coverage">Least coverage</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div id="matrix"></div>
+          <div id="tableNote" class="panel-caption"></div>
+        </section>
+        <section class="panel shared">
+          <div class="panel-title"><h2>Shared findings <span class="count" id="totalShared"></span></h2></div>
+          <div class="panel-caption">Choose a file to review the same issue across locales.</div>
+          <div id="sharedList"></div>
+        </section>
+      </div>
+    </div>
+    <div id="editorView">
+    <section class="intro">
+      <div>
+        <div class="title-line"><h1 data-i="title"></h1><span id="demo" data-i="example" class="tag"></span></div>
+        <div class="file-line">
+          <i data-icon="file"></i><bdi id="sourceName"></bdi><i data-icon="right"></i><bdi id="targetName"></bdi>
+          <span id="baseLabel"><span class="dot">·</span><i data-icon="branch"></i><span data-i="compared"></span></span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="button" id="open"><i data-icon="folder"></i><span data-i="open"></span></button>
+        <button class="button" id="reviewPatch" data-tip="reviewPatch"><i data-icon="branch"></i><span data-i="reviewPatch"></span></button>
+        <button class="button primary" id="export"><i data-icon="download"></i><span data-i="export"></span><span id="savedBadge" hidden></span></button>
+      </div>
+    </section>
+    <div id="metrics" class="metrics" role="group" data-tip="metrics"></div>
+    <div class="workspace">
+      <section class="queue" data-tip="queue">
+        <div class="queue-head">
+          <div class="tabrow">
+            <button id="pending" class="tab"><span data-i="queue"></span><span class="count" id="pendingCount"></span></button>
+            <button id="saved" class="tab"><span data-i="edited"></span><span class="count" id="savedCount"></span></button>
+          </div>
+          <div class="find">
+            <label class="search"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+            <button id="filter" class="button square" data-tip="filters"><i data-icon="filter"></i></button>
+          </div>
+          <div id="filterTags"></div>
+        </div>
+        <div id="queueList" tabindex="0"></div>
+      </section>
+      <article id="detail" tabindex="-1" data-tip="editor"></article>
+    </div>
+    </div>
+    <footer><span><i data-icon="shield"></i><span data-i="footer"></span></span><button class="plain" id="guide"><i data-icon="keyboard"></i><span data-i="shortcuts"></span></button></footer>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </main>
+
+  <dialog id="openDialog" aria-labelledby="openTitle">
+    <div class="dialog-head"><h2 id="openTitle" data-i="openTitle"></h2><button class="button subtle square" data-close data-tip="close"><i data-icon="close"></i></button></div>
+    <div class="dialog-body">
+      <p data-i="openText" class="muted"></p>
+      <div class="file-grid" id="currentFiles"></div>
+      <label class="check-line"><input id="usePrevious" type="checkbox"><span data-i="withBaseline"></span></label>
+      <div class="file-grid" id="pastFiles" hidden></div>
+      <p class="tiny muted" id="pairingHelp" hidden>For several locales, select the same filenames in both sets of translations. The order can differ.</p>
+      <div class="options">
+        <label><span data-i="mode"></span><select id="syntax"><option value="braces" data-i="braces"></option><option value="icu">ICU MessageFormat</option></select></label>
+        <label><span data-i="plural"></span><input id="locale" type="text" spellcheck="false" maxlength="40" placeholder="auto, pl, pt-BR…"></label>
+      </div>
+      <p class="tiny muted" data-i="pluralHint"></p>
+      <p class="feedback" id="openError" role="alert"></p>
+    </div>
+    <div class="dialog-foot"><button class="button" data-close data-i="cancel"></button><button class="button primary" id="compare"><span data-i="compare"></span><i data-icon="right"></i></button></div>
+  </dialog>
+  <dialog id="exportDialog" aria-labelledby="exportTitle">
+    <div class="dialog-head"><h2 id="exportTitle" data-i="exportTitle"></h2><button class="button subtle square" data-close data-tip="close"><i data-icon="close"></i></button></div>
+    <div class="dialog-body">
+      <p id="exportTip" class="muted"></p>
+      <div class="choices" id="downloads"></div>
+      <p class="feedback" id="downloadError" role="alert"></p>
+    </div>
+  </dialog>
+  <dialog id="patchDialog" aria-labelledby="patchTitle">
+    <div class="dialog-head"><h2 id="patchTitle" data-i="reviewPatch"></h2><button class="button subtle square" data-close data-tip="close"><i data-icon="close"></i></button></div>
+    <div class="dialog-body">
+      <p class="muted" data-i="patchGuide"></p>
+      <p id="patchPair"></p>
+      <label id="patchDrop" class="drop"><i data-icon="upload"></i><bdi id="patchName"></bdi><input id="patchFile" type="file" accept=".json,application/json"></label>
+      <p class="feedback" id="patchError" role="alert"></p>
+      <div id="preview" hidden>
+        <div class="preview-head"><strong id="previewCount"></strong><span class="muted tiny" data-i="checkHint"></span></div>
+        <div id="patchRows"></div>
+      </div>
+    </div>
+    <div class="dialog-foot"><button class="button" data-close data-i="cancel"></button><button class="button primary" id="merge" disabled><i data-icon="download"></i><span data-i="merge"></span></button></div>
+  </dialog>
+  <dialog id="filterDialog" aria-labelledby="filterTitle">
+    <div class="dialog-head"><h2 id="filterTitle" data-i="filters"></h2><button class="button subtle square" data-close data-tip="close"><i data-icon="close"></i></button></div>
+    <div class="dialog-body">
+      <div id="levels"></div>
+      <label class="check-line" id="newWrap"><input id="newOnly" type="checkbox"><span data-i="newOnly"></span></label>
+    </div>
+    <div class="dialog-foot"><button class="button" id="clear" data-i="reset"></button><button class="button primary" id="apply" data-i="apply"></button></div>
+  </dialog>
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head"><h2 id="helpTitle" data-i="help"></h2><button class="button subtle square" data-close data-tip="close"><i data-icon="close"></i></button></div>
+    <div class="dialog-body">
+      <p>Start in Overview to compare locales. Select a row or a shared finding to open the editor. Your edits stay with each file as you switch locales.</p>
+      <p data-i="guideOne"></p><p data-i="guideTwo"></p><p data-i="guideThree"></p>
+      <h3 data-i="shortcuts"></h3>
+      <div class="key-tip"><span data-i="focusSearch"></span><kbd>/</kbd></div>
+      <div class="key-tip"><span data-i="navigate"></span><span><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd></span></div>
+      <div class="key-tip"><span data-i="save"></span><span><kbd>Ctrl / ⌘</kbd> + <kbd>Enter</kbd></span></div>
+      <p class="muted tiny" data-i="privacyNote"></p>
+    </div>
+  </dialog>
+  <noscript>LocaleTrail needs JavaScript to compare local files.</noscript>
+  <script type="application/json" id="payload">@@DATA@@</script>
+  <script type="module">@@LOGIC@@</script>
+  <!-- @@CODELICENSE@@ -->
+  <!-- @@FONTLICENSE@@ -->
+</body>
+</html>

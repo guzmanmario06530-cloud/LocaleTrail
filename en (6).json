@@ -1,0 +1,37 @@
+{
+  "shifts": {
+    "reminder": "Shift reminder for {name} · Start time: {time}",
+    "confirmed": "Shift confirmed",
+    "cancel": "Cancel shift",
+    "swap": "Request a swap",
+    "volunteers": "Volunteers",
+    "location": "Neighborhood center",
+    "notice": "Your shift has moved to room {room}."
+  },
+  "pickup": {
+    "hours": "Collect your parcel before 4 pm.",
+    "address": "Address",
+    "directions": "Get directions to the center",
+    "help": "Ask a volunteer for help"
+  },
+  "profile": {
+    "email": "Email address",
+    "phone": "Cell phone number",
+    "language": "Language",
+    "save": "Save changes",
+    "signOut": "Sign out"
+  },
+  "donations": {
+    "thanks": "Thank you for donating to the winter drive!",
+    "goal": "This month's goal",
+    "items": "Items needed for the food drive",
+    "details": "Donation details"
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "search": "Search",
+    "today": "Today's schedule",
+    "tomorrow": "Tomorrow"
+  }
+}

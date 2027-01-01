@@ -1,0 +1,17 @@
+{
+  "name": "localetrail",
+  "version": "0.2.0",
+  "description": "Review changes to JSON translations and exchange checked edits offline.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "localetrail": "bin/localetrail.mjs" },
+  "exports": "./lib/index.mjs",
+  "engines": { "node": ">=22" },
+  "files": ["bin", "lib", "web", "examples", "docs", "scripts", "action", "action.yml", "test", "LICENSE", "README.md", "CONTRIBUTING.md"],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/build-demo.mjs",
+    "check": "node --test && node scripts/build-demo.mjs --check"
+  },
+  "keywords": ["i18n", "l10n", "json", "translation", "git", "offline"]
+}

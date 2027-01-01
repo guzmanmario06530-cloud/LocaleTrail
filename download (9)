@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+*.ltpatch.json
+*.review.html
+*.reviewed.json
+*.merged.json
+*.findings.json
+*.local.json
+.env*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+*.tgz
+.cache/

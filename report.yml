@@ -1,0 +1,31 @@
+name: Unexpected result
+description: Share a minimal example of a missed or incorrect finding.
+title: "[Check] "
+body:
+  - type: markdown
+    attributes:
+      value: Please replace private text with a small, invented example. Do not attach full HTML reports or sensitive files.
+  - type: textarea
+    id: example
+    attributes:
+      label: Source and translation
+      description: Include the earlier pair if needed.
+      placeholder: |
+        source {"title":"Hello {name}"}
+        translation {"title":"Bonjour {name}"}
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: How to reproduce
+      description: Include the command or editor settings, language and framework.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed results
+    validations:
+      required: true

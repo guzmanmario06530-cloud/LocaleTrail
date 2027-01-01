@@ -1,0 +1,33 @@
+name: LocaleTrail translation review
+description: Compare JSON translations with an optional Git baseline and write a job summary.
+inputs:
+  source:
+    description: Source JSON file in the checked-out workspace.
+    required: true
+  target:
+    description: A translation JSON file or a directory of translation files in the workspace.
+    required: true
+  base:
+    description: Local Git commit or ref for both earlier files. Requires checkout history.
+    required: false
+  new_only:
+    description: Only report findings introduced after the base. Requires base.
+    default: "false"
+  syntax:
+    description: Message format, braces or icu.
+    default: braces
+  plural_locale:
+    description: Optional i18next language tag or auto to infer from filenames.
+    required: false
+  fail_on:
+    description: Which findings fail the job. Choose error, review, any or never.
+    default: error
+outputs:
+  result:
+    description: One of pass, fail or invalid.
+runs:
+  using: node24
+  main: action/index.mjs
+branding:
+  icon: globe
+  color: green

@@ -1,0 +1,676 @@
+[
+  {
+    "repo": "louislam/uptime-kuma",
+    "locales": [
+      "de-DE",
+      "fr-FR",
+      "it-IT",
+      "ja",
+      "pt-BR"
+    ],
+    "versions": [
+      "2.4.0",
+      "2.5.14"
+    ],
+    "options": {},
+    "rawSourceKeys": 1625,
+    "expected": 8125,
+    "present": 7570,
+    "all": {
+      "error": 26,
+      "review": 0,
+      "gap": 555,
+      "extra": 493
+    },
+    "introduced": {
+      "error": 1,
+      "review": 0,
+      "gap": 222,
+      "extra": 47
+    },
+    "existingHidden": 804,
+    "sharedFindings": 100,
+    "perLocale": [
+      {
+        "target": "pt-BR.json",
+        "total": 1625,
+        "covered": 1610,
+        "counts": {
+          "error": 1,
+          "review": 0,
+          "gap": 15,
+          "extra": 12
+        },
+        "issues": 28
+      },
+      {
+        "target": "de-DE.json",
+        "total": 1625,
+        "covered": 1488,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 88,
+          "extra": 11
+        },
+        "issues": 99
+      },
+      {
+        "target": "ja.json",
+        "total": 1625,
+        "covered": 1252,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 89,
+          "extra": 0
+        },
+        "issues": 89
+      },
+      {
+        "target": "fr-FR.json",
+        "total": 1625,
+        "covered": 1610,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 15,
+          "extra": 12
+        },
+        "issues": 27
+      },
+      {
+        "target": "it-IT.json",
+        "total": 1625,
+        "covered": 1610,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 15,
+          "extra": 12
+        },
+        "issues": 27
+      }
+    ],
+    "inputs": [
+      {
+        "name": "uptime-kuma_2.4.0_en.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/9f3b837c8c7f359ec1acee80b3c0430451986a03/src/lang/en.json",
+        "sha256": "bf13180ba3b2db89d61d6ab154c0df88d943cb52a6083ebe0a2a10d257189990"
+      },
+      {
+        "name": "uptime-kuma_2.4.0_de-DE.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/9f3b837c8c7f359ec1acee80b3c0430451986a03/src/lang/de-DE.json",
+        "sha256": "d30323a2aa8bf98921dbd272a76e6379275ae1f2988bc7ddb8414ce92cb9a805"
+      },
+      {
+        "name": "uptime-kuma_2.4.0_fr-FR.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/9f3b837c8c7f359ec1acee80b3c0430451986a03/src/lang/fr-FR.json",
+        "sha256": "bdbc4543eebd2f1e65cdd01c0bf1bf27ed06a276e100b2cb4f624daa55167dcd"
+      },
+      {
+        "name": "uptime-kuma_2.4.0_it-IT.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/9f3b837c8c7f359ec1acee80b3c0430451986a03/src/lang/it-IT.json",
+        "sha256": "dc014d4f03dc59711b28015a052de806fb8b70be2f3788c38ea9bca7ca4205f5"
+      },
+      {
+        "name": "uptime-kuma_2.4.0_ja.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/9f3b837c8c7f359ec1acee80b3c0430451986a03/src/lang/ja.json",
+        "sha256": "57120e00677ed454d1d13e01f057ac90c581cf1fb4efd1358a614035fbe5ac6d"
+      },
+      {
+        "name": "uptime-kuma_2.4.0_pt-BR.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/9f3b837c8c7f359ec1acee80b3c0430451986a03/src/lang/pt-BR.json",
+        "sha256": "0cf07bdf4a8b0e6f23857f9fcecd882cf943a83292501882921bdf5fe6707a36"
+      },
+      {
+        "name": "uptime-kuma_2.5.14_en.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/5cd15a390ba4d13e40f6d12a24ac7cc04fbaced0/src/lang/en.json",
+        "sha256": "880eea997df483a3dffaab0d7bb7c6429b71c916fe254d717831a1df67a02763"
+      },
+      {
+        "name": "uptime-kuma_2.5.14_de-DE.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/5cd15a390ba4d13e40f6d12a24ac7cc04fbaced0/src/lang/de-DE.json",
+        "sha256": "84644e72428a122d7e0ec02bbe205df2bbc771bf9fcf5e3e6adc82d8b6e7fc0e"
+      },
+      {
+        "name": "uptime-kuma_2.5.14_fr-FR.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/5cd15a390ba4d13e40f6d12a24ac7cc04fbaced0/src/lang/fr-FR.json",
+        "sha256": "b8a5ef8ff1238dd619ad81b66528ba72f60dfdeaa00eb25e1cdd6b520daeac45"
+      },
+      {
+        "name": "uptime-kuma_2.5.14_it-IT.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/5cd15a390ba4d13e40f6d12a24ac7cc04fbaced0/src/lang/it-IT.json",
+        "sha256": "04728bb41ddffc7fa515083abff8c3327e3f22364d185985d45ea269d9b89774"
+      },
+      {
+        "name": "uptime-kuma_2.5.14_ja.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/5cd15a390ba4d13e40f6d12a24ac7cc04fbaced0/src/lang/ja.json",
+        "sha256": "822212ed55221ef870287f8620ab3381d04ea1bf7b81dd55edcbd8f69614bf4b"
+      },
+      {
+        "name": "uptime-kuma_2.5.14_pt-BR.json",
+        "url": "https://raw.githubusercontent.com/louislam/uptime-kuma/5cd15a390ba4d13e40f6d12a24ac7cc04fbaced0/src/lang/pt-BR.json",
+        "sha256": "3066890ccb23d06d725ddc45d3789be0b107352af5dbc2ed9c991a7f2f2914fb"
+      }
+    ]
+  },
+  {
+    "repo": "immich-app/immich",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja"
+    ],
+    "versions": [
+      "v3.4.0",
+      "v4.0.1"
+    ],
+    "options": {
+      "syntax": "icu"
+    },
+    "rawSourceKeys": 2459,
+    "expected": 12295,
+    "present": 12144,
+    "all": {
+      "error": 0,
+      "review": 0,
+      "gap": 151,
+      "extra": 0
+    },
+    "introduced": {
+      "error": 0,
+      "review": 0,
+      "gap": 130,
+      "extra": 0
+    },
+    "existingHidden": 21,
+    "sharedFindings": 31,
+    "perLocale": [
+      {
+        "target": "ja.json",
+        "total": 2459,
+        "covered": 2392,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 46,
+          "extra": 0
+        },
+        "issues": 46
+      },
+      {
+        "target": "fr.json",
+        "total": 2459,
+        "covered": 2428,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 31,
+          "extra": 0
+        },
+        "issues": 31
+      },
+      {
+        "target": "it.json",
+        "total": 2459,
+        "covered": 2432,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 27,
+          "extra": 0
+        },
+        "issues": 27
+      },
+      {
+        "target": "es.json",
+        "total": 2459,
+        "covered": 2433,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 26,
+          "extra": 0
+        },
+        "issues": 26
+      },
+      {
+        "target": "de.json",
+        "total": 2459,
+        "covered": 2459,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 0,
+          "extra": 0
+        },
+        "issues": 0
+      }
+    ],
+    "inputs": [
+      {
+        "name": "immich_v3.4.0_en.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/0715bcf8dab4b91118d6184479e2be2767ef8294/i18n/en.json",
+        "sha256": "7d2e2c33291ee7226de3ef456f89758d86dc9d4639d45a8024b3ae7abdd85aaf"
+      },
+      {
+        "name": "immich_v3.4.0_de.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/0715bcf8dab4b91118d6184479e2be2767ef8294/i18n/de.json",
+        "sha256": "1e47700c08c01724c890e007e01f3e9301fa91bc0ade7c5fd980bb842498fb21"
+      },
+      {
+        "name": "immich_v3.4.0_es.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/0715bcf8dab4b91118d6184479e2be2767ef8294/i18n/es.json",
+        "sha256": "ff8ac8f9615b6fd2e916c96990b75fe71ece0641e70c5f01146a9becca7df02e"
+      },
+      {
+        "name": "immich_v3.4.0_fr.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/0715bcf8dab4b91118d6184479e2be2767ef8294/i18n/fr.json",
+        "sha256": "71c9159be9d47ac8e9eb6c6e08e2932fc156d64299ef6b9c3fe19e7d40e6e515"
+      },
+      {
+        "name": "immich_v3.4.0_it.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/0715bcf8dab4b91118d6184479e2be2767ef8294/i18n/it.json",
+        "sha256": "f4ff8aface1b3e382ed059b3200fc508b227b504ff05de412d58d84abae02043"
+      },
+      {
+        "name": "immich_v3.4.0_ja.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/0715bcf8dab4b91118d6184479e2be2767ef8294/i18n/ja.json",
+        "sha256": "44e8585efb37f2320de6509fb115f7dd2c87ac2dacc99355efb7114ce9f9d9dc"
+      },
+      {
+        "name": "immich_v4.0.1_en.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/i18n/en.json",
+        "sha256": "e9eb891ec77403592ad5cbf6ab2637db0e7a133e251f3f22520a528665fbdcf5"
+      },
+      {
+        "name": "immich_v4.0.1_de.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/i18n/de.json",
+        "sha256": "d66f5a03c0f069095548fde8bc48e7b577229029d3bfab815fe03fda7c967833"
+      },
+      {
+        "name": "immich_v4.0.1_es.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/i18n/es.json",
+        "sha256": "cff31a39e720cec56402d0bee058a44ad70b48c95ae4384e77032e876b7cd326"
+      },
+      {
+        "name": "immich_v4.0.1_fr.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/i18n/fr.json",
+        "sha256": "1771abfe0c4f2225298b6462de38db44e6c8998afb03b23a18f01d366189b059"
+      },
+      {
+        "name": "immich_v4.0.1_it.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/i18n/it.json",
+        "sha256": "97341f50b1329eacf914d5c0b3a02d1600433192def3ecd5e229807d4f44f6ad"
+      },
+      {
+        "name": "immich_v4.0.1_ja.json",
+        "url": "https://raw.githubusercontent.com/immich-app/immich/276e3c4d6ad2090ae82fbd530a3cef6912ecae1a/i18n/ja.json",
+        "sha256": "3336d7853847c6e70b01f62868fe5e31a917e78865fa4be4f99aabc81bc2d408"
+      }
+    ]
+  },
+  {
+    "repo": "usememos/memos",
+    "locales": [
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "pt-BR"
+    ],
+    "versions": [
+      "26.10.0",
+      "26.11.3"
+    ],
+    "options": {
+      "pluralLocale": "auto"
+    },
+    "rawSourceKeys": 1281,
+    "expected": 7694,
+    "present": 7690,
+    "all": {
+      "error": 0,
+      "review": 0,
+      "gap": 4,
+      "extra": 0
+    },
+    "introduced": {
+      "error": 0,
+      "review": 0,
+      "gap": 0,
+      "extra": 0
+    },
+    "existingHidden": 4,
+    "sharedFindings": 0,
+    "perLocale": [
+      {
+        "target": "de.json",
+        "total": 1281,
+        "covered": 1281,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 0,
+          "extra": 0
+        },
+        "issues": 0
+      },
+      {
+        "target": "es.json",
+        "total": 1283,
+        "covered": 1282,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 0,
+          "extra": 0
+        },
+        "issues": 0
+      },
+      {
+        "target": "fr.json",
+        "total": 1283,
+        "covered": 1282,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 0,
+          "extra": 0
+        },
+        "issues": 0
+      },
+      {
+        "target": "it.json",
+        "total": 1283,
+        "covered": 1282,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 0,
+          "extra": 0
+        },
+        "issues": 0
+      },
+      {
+        "target": "ja.json",
+        "total": 1281,
+        "covered": 1281,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 0,
+          "extra": 0
+        },
+        "issues": 0
+      },
+      {
+        "target": "pt-BR.json",
+        "total": 1283,
+        "covered": 1282,
+        "counts": {
+          "error": 0,
+          "review": 0,
+          "gap": 0,
+          "extra": 0
+        },
+        "issues": 0
+      }
+    ],
+    "inputs": [
+      {
+        "name": "memos_26.10.0_en.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/651657e7211901393e2501ae7e3e202c8e56f73a/web/src/locales/en.json",
+        "sha256": "b38d405d0ca5e26c89acf5a3c36c75eb2cc3ee84350a4d93e82f7999ab995d0b"
+      },
+      {
+        "name": "memos_26.10.0_de.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/651657e7211901393e2501ae7e3e202c8e56f73a/web/src/locales/de.json",
+        "sha256": "ec41211ac5a0838b95b65d8e7699d71d27debe050775bbf3f4a8dcaa4a86d55f"
+      },
+      {
+        "name": "memos_26.10.0_es.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/651657e7211901393e2501ae7e3e202c8e56f73a/web/src/locales/es.json",
+        "sha256": "3d82ede96a75cb5591717c920dcef0fd70e26f6c3fd44e3ddb33d018434e751c"
+      },
+      {
+        "name": "memos_26.10.0_fr.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/651657e7211901393e2501ae7e3e202c8e56f73a/web/src/locales/fr.json",
+        "sha256": "4136192ea44e70abbf0d99f9088562a414f2d050b1460a1e2bd30e2659e60b40"
+      },
+      {
+        "name": "memos_26.10.0_it.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/651657e7211901393e2501ae7e3e202c8e56f73a/web/src/locales/it.json",
+        "sha256": "25d297b4babb33c1e06a01cc0aac92c8b2a978751d90b89a21bb7dd7a15bc5bb"
+      },
+      {
+        "name": "memos_26.10.0_ja.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/651657e7211901393e2501ae7e3e202c8e56f73a/web/src/locales/ja.json",
+        "sha256": "20cb1657493c976e15daee5e4de0429a3909462c93d7c50b24ba8fcae863f43d"
+      },
+      {
+        "name": "memos_26.10.0_pt-BR.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/651657e7211901393e2501ae7e3e202c8e56f73a/web/src/locales/pt-BR.json",
+        "sha256": "14dac086fe0e25d12d9bac7ef3c15c44b02058cfba7f3299baf8e943373cdf0f"
+      },
+      {
+        "name": "memos_26.11.3_en.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/locales/en.json",
+        "sha256": "927e34903c6dbea7ef3741516f05c8d07386e839dce752adb2214c9a94f34677"
+      },
+      {
+        "name": "memos_26.11.3_de.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/locales/de.json",
+        "sha256": "c53bff9b411f8b76fd4e369fd1a0b17ceb0d04cc391d05d1d512f10c73ab3b0d"
+      },
+      {
+        "name": "memos_26.11.3_es.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/locales/es.json",
+        "sha256": "679319658f415caaa00149ffd159a8bf96c1efd02bdad00d6262aeb497def0c8"
+      },
+      {
+        "name": "memos_26.11.3_fr.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/locales/fr.json",
+        "sha256": "de736f610bc3352d9b4e1660fba03eccd2adbc01ceed506b778878c314eb62f3"
+      },
+      {
+        "name": "memos_26.11.3_it.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/locales/it.json",
+        "sha256": "078c8b7eb8ced76bb3c0b78d647f2c671a5686fee607a6a76fd2f2ae3b2fa715"
+      },
+      {
+        "name": "memos_26.11.3_ja.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/locales/ja.json",
+        "sha256": "09e53f227e28e644df1a91085ec7b5a66cf80d96ea78c4d5e2864182ce8f192c"
+      },
+      {
+        "name": "memos_26.11.3_pt-BR.json",
+        "url": "https://raw.githubusercontent.com/usememos/memos/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/locales/pt-BR.json",
+        "sha256": "09b0dbc8d93fa69181b3f00372dbd4407c4601589f2bf42fc1582b9b45833d51"
+      }
+    ]
+  },
+  {
+    "repo": "excalidraw/excalidraw",
+    "locales": [
+      "de-DE",
+      "es-ES",
+      "fr-FR",
+      "it-IT",
+      "ja-JP",
+      "pt-BR"
+    ],
+    "versions": [
+      "v0.17.3",
+      "v0.18.1"
+    ],
+    "options": {},
+    "rawSourceKeys": 513,
+    "expected": 3078,
+    "present": 2431,
+    "all": {
+      "error": 101,
+      "review": 41,
+      "gap": 546,
+      "extra": 42
+    },
+    "introduced": {
+      "error": 52,
+      "review": 41,
+      "gap": 546,
+      "extra": 42
+    },
+    "existingHidden": 49,
+    "sharedFindings": 126,
+    "perLocale": [
+      {
+        "target": "ja-JP.json",
+        "total": 513,
+        "covered": 381,
+        "counts": {
+          "error": 21,
+          "review": 7,
+          "gap": 91,
+          "extra": 7
+        },
+        "issues": 126
+      },
+      {
+        "target": "pt-BR.json",
+        "total": 513,
+        "covered": 386,
+        "counts": {
+          "error": 21,
+          "review": 6,
+          "gap": 91,
+          "extra": 7
+        },
+        "issues": 125
+      },
+      {
+        "target": "it-IT.json",
+        "total": 513,
+        "covered": 417,
+        "counts": {
+          "error": 5,
+          "review": 7,
+          "gap": 91,
+          "extra": 7
+        },
+        "issues": 110
+      },
+      {
+        "target": "fr-FR.json",
+        "total": 513,
+        "covered": 418,
+        "counts": {
+          "error": 4,
+          "review": 7,
+          "gap": 91,
+          "extra": 7
+        },
+        "issues": 109
+      },
+      {
+        "target": "es-ES.json",
+        "total": 513,
+        "covered": 407,
+        "counts": {
+          "error": 1,
+          "review": 7,
+          "gap": 91,
+          "extra": 7
+        },
+        "issues": 106
+      },
+      {
+        "target": "de-DE.json",
+        "total": 513,
+        "covered": 422,
+        "counts": {
+          "error": 0,
+          "review": 7,
+          "gap": 91,
+          "extra": 7
+        },
+        "issues": 105
+      }
+    ],
+    "inputs": [
+      {
+        "name": "excalidraw_v0.17.3_en.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/81046ccd6b5d7e81786df6e7c253be4b143fa3fd/src/locales/en.json",
+        "sha256": "5de97ed6103e305149655ba798119b971fcc66c55ad4a6153c2e953b627c2de0"
+      },
+      {
+        "name": "excalidraw_v0.17.3_de-DE.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/81046ccd6b5d7e81786df6e7c253be4b143fa3fd/src/locales/de-DE.json",
+        "sha256": "e31d474da05ed7c37f6cc7a0a35b044545c49a956c47b94985aeed17db2f3ead"
+      },
+      {
+        "name": "excalidraw_v0.17.3_es-ES.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/81046ccd6b5d7e81786df6e7c253be4b143fa3fd/src/locales/es-ES.json",
+        "sha256": "e0a8e61b9e12cab4da3c6aa21e01b09a0d961e3208aa639d92341d0bd012f4ca"
+      },
+      {
+        "name": "excalidraw_v0.17.3_fr-FR.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/81046ccd6b5d7e81786df6e7c253be4b143fa3fd/src/locales/fr-FR.json",
+        "sha256": "a30f57cf691714093db2d1981e73da704b6ba8c728772e4bfdd3611f7c86272a"
+      },
+      {
+        "name": "excalidraw_v0.17.3_it-IT.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/81046ccd6b5d7e81786df6e7c253be4b143fa3fd/src/locales/it-IT.json",
+        "sha256": "44771eb3d43ebd655f429b1ae184158b9ff2bb4f6e1f22d0cdcd5692ec32989a"
+      },
+      {
+        "name": "excalidraw_v0.17.3_ja-JP.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/81046ccd6b5d7e81786df6e7c253be4b143fa3fd/src/locales/ja-JP.json",
+        "sha256": "6f39bc6a8f2643eba0985a3d3e06871b064227fb1719e7b780bd6e24fd81cf67"
+      },
+      {
+        "name": "excalidraw_v0.17.3_pt-BR.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/81046ccd6b5d7e81786df6e7c253be4b143fa3fd/src/locales/pt-BR.json",
+        "sha256": "43ebc3f199bd22725235c1a39b5b3ec25e7ac9c695f18c6f81ea23446e97a3ff"
+      },
+      {
+        "name": "excalidraw_v0.18.1_en.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/locales/en.json",
+        "sha256": "c8c9c8a50a14cd2d5c53703a273ce134608712f84335d9c4e2613b6d3b5bb6f5"
+      },
+      {
+        "name": "excalidraw_v0.18.1_de-DE.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/locales/de-DE.json",
+        "sha256": "65738b397808e2536019fe524a3a957d28cfebcbdbe8abb4e91e34e51202cadf"
+      },
+      {
+        "name": "excalidraw_v0.18.1_es-ES.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/locales/es-ES.json",
+        "sha256": "326101d2a8750734dbefa834b5a6085e8f090cde67642f61cd4eec518fef9654"
+      },
+      {
+        "name": "excalidraw_v0.18.1_fr-FR.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/locales/fr-FR.json",
+        "sha256": "f00f83d2e72cfb3474a15e3693d0097623b320b38d60c5d39ceb900b9927efe5"
+      },
+      {
+        "name": "excalidraw_v0.18.1_it-IT.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/locales/it-IT.json",
+        "sha256": "d8306afdd176dcc5d64c4d2ee47a92a6934437ed791cfe4d748d83bd50ccbf14"
+      },
+      {
+        "name": "excalidraw_v0.18.1_ja-JP.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/locales/ja-JP.json",
+        "sha256": "ae51279e5fcd6df024e45d8b2bc9731d85942b791b9e43d31bf1f624ea78f75e"
+      },
+      {
+        "name": "excalidraw_v0.18.1_pt-BR.json",
+        "url": "https://raw.githubusercontent.com/excalidraw/excalidraw/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/locales/pt-BR.json",
+        "sha256": "f73a73e11cd8ef68cc8a7cfa86f3bde367c64837f4ac0cff5fd72478639c9915"
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+name: Workflow feedback
+description: Tell us how a translation review went.
+title: "[Workflow] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to review?
+      description: Share a public link only if you have permission to do so.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What went well and what got in the way?
+      description: Mention any confusing warnings, missed edits or steps you had to do by hand.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or Node version and locale

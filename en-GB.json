@@ -1,0 +1,36 @@
+{
+  "shifts": {
+    "reminder": "Your shift, {name} · Start time: {time}",
+    "confirmed": "Shift confirmed",
+    "cancel": "Cancel shift",
+    "swap": "Request a swap",
+    "volunteers": "Volunteers",
+    "location": "Neighbourhood centre"
+  },
+  "pickup": {
+    "hours": "Please collect your parcel by 5 pm.",
+    "address": "Address",
+    "directions": "Directions to the centre",
+    "help": "Ask a volunteer for help"
+  },
+  "profile": {
+    "email": "Email address",
+    "phone": "Mobile number",
+    "language": "Language",
+    "save": "Save changes",
+    "signOut": "Sign out"
+  },
+  "donations": {
+    "thanks": "Thanks for supporting the food bank!",
+    "goal": "This month's goal",
+    "items": "Items needed for the food drive"
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "search": "Search",
+    "today": "Today's programme",
+    "tomorrow": "Tomorrow",
+    "map": "Open map"
+  }
+}
